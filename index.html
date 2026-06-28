@@ -1,0 +1,350 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<title>Reassessment Timetable – Ghausmohammad Patel</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;background:#f0f4f8;color:#1a202c;padding:32px 24px;}
+  .cover{text-align:center;padding:40px 20px 32px;background:linear-gradient(135deg,#1e3a5f 0%,#2b6cb0 50%,#3182ce 100%);border-radius:16px;margin-bottom:32px;color:#fff;}
+  .cover h1{font-size:2rem;font-weight:800;letter-spacing:-0.5px;margin-bottom:8px;}
+  .cover p{font-size:1rem;opacity:0.85;margin-bottom:4px;}
+  .cover .badge{display:inline-block;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);border-radius:20px;padding:6px 18px;font-size:0.85rem;font-weight:600;margin-top:12px;}
+  .deadlines{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px;}
+  .dl-card{background:#fff;border-radius:12px;padding:14px 16px;border-left:4px solid #e53e3e;box-shadow:0 2px 8px rgba(0,0,0,0.06);}
+  .dl-card.amber{border-left-color:#dd6b20;}
+  .dl-card.blue{border-left-color:#2b6cb0;}
+  .dl-card h4{font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#718096;margin-bottom:4px;}
+  .dl-card p{font-size:0.9rem;font-weight:600;color:#1a202c;}
+  .dl-card span{font-size:0.78rem;color:#718096;}
+  .week-header{display:flex;align-items:center;gap:12px;margin:28px 0 14px;}
+  .week-header h2{font-size:1.1rem;font-weight:800;color:#1e3a5f;text-transform:uppercase;letter-spacing:1px;}
+  .week-header::after{content:'';flex:1;height:2px;background:linear-gradient(to right,#2b6cb0,transparent);}
+  .day-card{background:#fff;border-radius:14px;margin-bottom:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.07);border:1px solid #e2e8f0;}
+  .day-header{padding:14px 20px;display:flex;align-items:center;gap:14px;}
+  .day-header.co1508{background:linear-gradient(135deg,#2d3748,#4a5568);}
+  .day-header.co1301{background:linear-gradient(135deg,#22543d,#276749);}
+  .day-header.co1605{background:linear-gradient(135deg,#744210,#975a16);}
+  .day-header.co1409{background:linear-gradient(135deg,#44337a,#553c9a);}
+  .day-header.co1008{background:linear-gradient(135deg,#63171b,#9b2335);}
+  .day-header.mixed{background:linear-gradient(135deg,#1a365d,#2a4a7f);}
+  .day-header.deadline{background:linear-gradient(135deg,#c53030,#e53e3e);}
+  .day-badge{background:rgba(255,255,255,0.25);border-radius:8px;padding:6px 12px;color:#fff;font-weight:700;font-size:0.9rem;min-width:52px;text-align:center;}
+  .day-meta{flex:1;}
+  .day-meta h3{color:#fff;font-size:1rem;font-weight:700;margin-bottom:2px;}
+  .day-meta p{color:rgba(255,255,255,0.75);font-size:0.78rem;}
+  .day-tag{background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.35);border-radius:20px;padding:4px 12px;color:#fff;font-size:0.75rem;font-weight:600;}
+  .tasks{padding:16px 20px;}
+  .task{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid #f0f4f8;}
+  .task:last-child{border-bottom:none;}
+  .task input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:#2b6cb0;cursor:pointer;flex-shrink:0;}
+  .task-text{flex:1;}
+  .task-text strong{display:block;font-size:0.9rem;font-weight:600;color:#1a202c;margin-bottom:2px;}
+  .task-text span{font-size:0.8rem;color:#718096;line-height:1.4;}
+  .task-pill{background:#ebf8ff;color:#2b6cb0;font-size:0.7rem;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:8px;white-space:nowrap;}
+  .task-pill.red{background:#fff5f5;color:#c53030;}
+  .task-pill.green{background:#f0fff4;color:#276749;}
+  .task-pill.purple{background:#faf5ff;color:#553c9a;}
+  .task-pill.orange{background:#fffaf0;color:#975a16;}
+  .task-pill.gray{background:#f7fafc;color:#4a5568;}
+  .note-box{background:#fffff0;border:1px solid #f6e05e;border-radius:8px;padding:10px 14px;margin:12px 20px 16px;font-size:0.8rem;color:#744210;}
+  .note-box strong{color:#975a16;}
+  .footer{text-align:center;margin-top:32px;padding:20px;background:#fff;border-radius:12px;font-size:0.8rem;color:#718096;border:1px solid #e2e8f0;}
+  .footer strong{color:#1e3a5f;}
+  @media print{
+    body{background:#fff;padding:0;}
+    .cover{break-inside:avoid;}
+    .day-card{break-inside:avoid;box-shadow:none;border:1px solid #e2e8f0;}
+    .deadlines{break-inside:avoid;}
+  }
+</style>
+<style>
+  @page { margin: 12mm; size: A4; }
+  @media print {
+    body { background: #fff !important; padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .day-card { page-break-inside: avoid; box-shadow: none !important; }
+    .cover { page-break-after: avoid; }
+    .deadlines { page-break-inside: avoid; }
+    .week-header { page-break-after: avoid; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
+</style></head>
+<body>
+
+<div class="cover">
+  <h1>📅 Summer Reassessment Timetable</h1>
+  <p>Ghausmohammad Patel &nbsp;·&nbsp; Student ID: G21337196</p>
+  <p>BSc(Hons) Software Engineering &nbsp;·&nbsp; University of Central Lancashire</p>
+  <div class="badge">29 June – 13 July 2026 &nbsp;·&nbsp; 4–5 hours per day</div>
+</div>
+
+<div class="deadlines">
+  <div class="dl-card">
+    <h4>🎮 CO1301 Games Concepts</h4>
+    <p>13 July 2026 at 23:59</p>
+    <span>Killer Quebes + Car Race (2 assignments)</span>
+  </div>
+  <div class="dl-card">
+    <h4>💻 CO1409 Programming</h4>
+    <p>13 July 2026 at 15:00</p>
+    <span>Bike Rental + Asgn 2 + video demos</span>
+  </div>
+  <div class="dl-card">
+    <h4>🔒 CO1508 Cyber Security</h4>
+    <p>13 July 2026</p>
+    <span>Portfolio of lab practicals</span>
+  </div>
+  <div class="dl-card amber">
+    <h4>🗄️ CO1605 Systems Analysis</h4>
+    <p>13 July 2026 at 16:00</p>
+    <span>Same coursework as original + resit exam Aug</span>
+  </div>
+  <div class="dl-card blue">
+    <h4>🌐 CO1008 Networking</h4>
+    <p>3–14 July 2026 (date TBC)</p>
+    <span>Resit exam only – no coursework</span>
+  </div>
+  <div class="dl-card" style="border-left-color:#38a169;">
+    <h4>📋 CO1605 Resit Exam</h4>
+    <p>3–14 August 2026 (date TBC)</p>
+    <span>After main deadline – keep revising</span>
+  </div>
+</div>
+
+<div class="week-header"><h2>Week 1 — 29 June to 4 July</h2></div>
+
+<div class="day-card">
+  <div class="day-header co1508">
+    <div class="day-badge">MON<br><span style="font-size:0.75rem">29/6</span></div>
+    <div class="day-meta"><h3>CO1508 — VMware Setup &amp; First Labs</h3><p>Computer Systems and Security · ~4–5 hours</p></div>
+    <div class="day-tag">🔒 CO1508</div>
+  </div>
+  <div class="tasks">
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Open CO1508 on Blackboard → Assessments → Reassessment 2 area<span class="task-pill red">FIRST</span></strong><span>Read the full reassessment brief carefully before doing anything else</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Download &amp; install VMware Image from Blackboard<span class="task-pill red">URGENT</span></strong><span>Go to Lab Resources folder on Blackboard – this can take a while, start it immediately</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Download &amp; install any other specialist software listed on Blackboard</strong><span>Cryptotool 2, Forensic Investigation image etc – all found in Lab Resources</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Complete Lab Practical 1 from your portfolio</strong><span>Work through the first lab session required for your reassessment portfolio</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Complete Lab Practical 2 from your portfolio</strong><span>Push through a second one if time allows – the more you do today the better</span></div></div>
+  </div>
+</div>
+
+<div class="day-card">
+  <div class="day-header co1508">
+    <div class="day-badge">TUE<br><span style="font-size:0.75rem">30/6</span></div>
+    <div class="day-meta"><h3>CO1508 — Finish Lab Portfolio</h3><p>Computer Systems and Security · ~4–5 hours</p></div>
+    <div class="day-tag">🔒 CO1508</div>
+  </div>
+  <div class="tasks">
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Complete remaining CO1508 lab practicals (Part 1)</strong><span>Work through each required practical in order – all lab sessions are part of your portfolio</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Complete remaining CO1508 lab practicals (Part 2)</strong><span>Keep going – aim to finish all required labs today</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Compile and check your CO1508 portfolio submission</strong><span>Make sure all required evidence is included before submitting</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Submit CO1508 reassessment portfolio on Blackboard<span class="task-pill green">SUBMIT</span></strong><span>Use the submission link in Reassessment 2 / Deferred Assessment 2 area</span></div></div>
+  </div>
+</div>
+
+<div class="day-card">
+  <div class="day-header co1605">
+    <div class="day-badge">WED<br><span style="font-size:0.75rem">1/7</span></div>
+    <div class="day-meta"><h3>CO1605 — Systems Analysis Coursework Start</h3><p>Systems Analysis and Database Design · ~4–5 hours</p></div>
+    <div class="day-tag">🗄️ CO1605</div>
+  </div>
+  <div class="tasks">
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Open CO1605 on Blackboard and find the reassessment coursework brief</strong><span>It is the exact same piece of work as your original – placed in the reassessment area by Julie Allen</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Review your original feedback carefully</strong><span>Identify exactly what went wrong first time – this is how you improve your grade</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Plan your improved submission (outline / structure)</strong><span>Map out what you need to produce: diagrams, database design, analysis sections etc</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Start working on the coursework (first half)</strong><span>Get the foundations and easier sections done today</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>🗓️ CO1301 Drop-in session today 14:00–15:30 (Teams)</strong><span>Optional but highly recommended – ask Alina Latipova about your Killer Quebes assignment</span></div></div>
+  </div>
+</div>
+
+<div class="day-card">
+  <div class="day-header co1605">
+    <div class="day-badge">THU<br><span style="font-size:0.75rem">2/7</span></div>
+    <div class="day-meta"><h3>CO1605 — Finish Coursework + CO1008 Revision</h3><p>Systems Analysis + Networking · ~4–5 hours</p></div>
+    <div class="day-tag">🗄️ + 🌐</div>
+  </div>
+  <div class="tasks">
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Complete CO1605 coursework (second half)</strong><span>Finish the remaining sections, proofread and polish your work</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Submit CO1605 coursework on Blackboard<span class="task-pill green">SUBMIT</span></strong><span>Deadline is 13 July 16:00 – submitting early reduces risk. Submission link is in the reassessment area.</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Start CO1008 exam revision — Blackboard Weeks 1–5</strong><span>Go through networking fundamentals, OSI model, IP addressing, subnetting</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>🗓️ CO1409 Support session today at 10:00am (Teams)</strong><span>Optional – ask Oliver Kerr any questions about your Programming assignments</span></div></div>
+  </div>
+</div>
+
+<div class="day-card">
+  <div class="day-header co1301">
+    <div class="day-badge">FRI<br><span style="font-size:0.75rem">3/7</span></div>
+    <div class="day-meta"><h3>CO1301 — Killer Quebes: Setup &amp; Core Mechanics</h3><p>Games Concepts · ~4–5 hours</p></div>
+    <div class="day-tag">🎮 CO1301</div>
+  </div>
+  <div class="tasks">
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Watch the CO1301 Summer Reassessment video overview on Blackboard</strong><span>It's in the Summer Reassessment folder – watch it first before opening the brief</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Read the Assignment 1 (Killer Quebes) brief fully</strong><span>12-page document – understand all grade levels before writing any code</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Download model files from Blackboard &amp; set up TL-Engine project</strong><span>Unzip models folder into your project – you must use these, no other models allowed</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Implement Basic Scene Setup (floor, skybox, camera)</strong><span>Pass mark starts here – floor at default position, skybox at (0,-850,0), manual camera at (0,30,-70)</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Start marble launcher mechanic (keyboard control, launching)</strong><span>Player controls launching of a marble to target the evil cubes</span></div></div>
+  </div>
+</div>
+
+<div class="day-card">
+  <div class="day-header co1301">
+    <div class="day-badge">SAT<br><span style="font-size:0.75rem">4/7</span></div>
+    <div class="day-meta"><h3>CO1301 — Killer Quebes: States &amp; Collision</h3><p>Games Concepts · ~4–5 hours</p></div>
+    <div class="day-tag">🎮 CO1301</div>
+  </div>
+  <div class="tasks">
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Implement block rows and block state changes (intact → sinking)</strong><span>Blocks should sink slowly into ground when hit for the final time, then be deleted</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Implement simple collision detection (marble vs blocks)</strong><span>Required for a passing grade – marbles must detect hitting blocks</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Implement arrays to manage multiple marbles &amp; blocks</strong><span>Use arrays of Booleans for slots, manage up to 10 rows of blocks</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Implement game-over condition (blocks cross X axis)</strong><span>If any block's Z &lt;= 5, computer wins and marbles turn red</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>CO1008 revision — Blackboard Weeks 6–9 (routing, TCP/UDP, DNS)</strong><span>30–45 min at the end of today's session</span></div></div>
+  </div>
+</div>
+
+<div class="week-header"><h2>Week 2 — 5 July to 11 July</h2></div>
+
+<div class="day-card">
+  <div class="day-header co1301">
+    <div class="day-badge">SUN<br><span style="font-size:0.75rem">5/7</span></div>
+    <div class="day-meta"><h3>CO1301 — Killer Quebes: Polish &amp; STD Document</h3><p>Games Concepts · ~4–5 hours</p></div>
+    <div class="day-tag">🎮 CO1301</div>
+  </div>
+  <div class="tasks">
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Test all Killer Quebes features against the marking scheme</strong><span>Work through the grade levels in the brief – make sure you've hit at least pass (40%) features</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Implement higher-grade features if time allows (moving block rows etc)</strong><span>Block rows moving forward slowly, extra rows spawning – aim for at least a merit (60%+)</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Write your State Transition Diagram for the marbles<span class="task-pill orange">DOCUMENT</span></strong><span>Required for marks above a lower second – diagram showing marble states (idle/launched/hit etc)</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Complete the Assignment 1 coversheet</strong><span>Download from Blackboard (link in the email from Alina), fill it in and attach to your submission</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Prepare Killer Quebes zip archive (source .cpp file + coversheet + STD)</strong><span>Upload ONLY the .cpp file for your source code – no multiple source files</span></div></div>
+  </div>
+</div>
+
+<div class="day-card">
+  <div class="day-header co1409">
+    <div class="day-badge">MON<br><span style="font-size:0.75rem">6/7</span></div>
+    <div class="day-meta"><h3>CO1409 — Bike Rental App (Assignment 1)</h3><p>Programming · ~4–5 hours</p></div>
+    <div class="day-tag">💻 CO1409</div>
+  </div>
+  <div class="tasks">
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Watch CO1409 Reassessment Instructions video on Blackboard<span class="task-pill red">FIRST</span></strong><span>It explains the video demo requirement and what changed for the reassessment</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Read Assignment 1 (Bike Rental) brief fully – all 16 pages</strong><span>C++ command-line booking application – understand all requirements before coding</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Plan your C++ solution – classes, data structures, functions</strong><span>Sketch out your design before you start coding – saves time later</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Code the core Bike Rental application (Part 1 – data structures + basic I/O)</strong><span>Get the booking system skeleton working with readable, well-commented code</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Code Assignment 1 (Part 2 – full functionality)</strong><span>Complete all required features – marks are given for both functionality and code quality</span></div></div>
+  </div>
+</div>
+
+<div class="day-card">
+  <div class="day-header co1409">
+    <div class="day-badge">TUE<br><span style="font-size:0.75rem">7/7</span></div>
+    <div class="day-meta"><h3>CO1409 — Finish Bike Rental + Record Video Demo</h3><p>Programming · ~4–5 hours</p></div>
+    <div class="day-tag">💻 CO1409</div>
+  </div>
+  <div class="tasks">
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Test and debug Bike Rental application against the marking scheme</strong><span>Run through every requirement in the brief and check it works correctly</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Set up screen recording software &amp; do a test recording</strong><span>Make sure your recording software works before you start – OBS, QuickTime or similar</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Record video demonstration of Bike Rental app<span class="task-pill purple">VIDEO</span></strong><span>Talk through your code and demonstrate it running – re-record if needed</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Upload Bike Rental code + video to CO1409 Assignment 1 submission on Blackboard<span class="task-pill green">SUBMIT</span></strong><span>Submit well before the 13 July 15:00 deadline</span></div></div>
+  </div>
+</div>
+
+<div class="day-card">
+  <div class="day-header co1409">
+    <div class="day-badge">WED<br><span style="font-size:0.75rem">8/7</span></div>
+    <div class="day-meta"><h3>CO1409 — Assignment 2 (full day)</h3><p>Programming · ~4–5 hours</p></div>
+    <div class="day-tag">💻 CO1409</div>
+  </div>
+  <div class="tasks">
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Read CO1409 Assignment 2 brief fully on Blackboard</strong><span>Find it in the Assignment 2 folder – note the specific requirements and marking scheme</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Plan and code Assignment 2 (Part 1)</strong><span>Get the structure and core functionality built first</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Code Assignment 2 (Part 2 – complete all features)</strong><span>Aim to have fully working code by end of today</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Record video demonstration for Assignment 2<span class="task-pill purple">VIDEO</span></strong><span>Same format as Assignment 1 – demonstrate the running program and explain your code</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Upload Assignment 2 code + video to Blackboard<span class="task-pill green">SUBMIT</span></strong><span>Submit before 13 July 15:00</span></div></div>
+  </div>
+</div>
+
+<div class="day-card">
+  <div class="day-header co1301">
+    <div class="day-badge">THU<br><span style="font-size:0.75rem">9/7</span></div>
+    <div class="day-meta"><h3>CO1301 — Car Race: Setup &amp; Movement</h3><p>Games Concepts · ~4–5 hours</p></div>
+    <div class="day-tag">🎮 CO1301</div>
+  </div>
+  <div class="tasks">
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Read Assignment 2 (Car Race) brief in full – 11 pages</strong><span>Understand all grade levels before starting to code</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Download Car Race model files from Blackboard &amp; set up new TL-Engine project</strong><span>Models found in the Reassessment Assignment 2 folder on Blackboard</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Implement hover-car movement (keyboard controlled)</strong><span>Player drives along the desert racetrack – core mechanic for a passing grade</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Implement race stages 1–4 in sequence</strong><span>Player must complete all four stages to reach the finishing gate</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>CO1008 revision — Blackboard Weeks 10–13 (security, firewalls, protocols)</strong><span>30–45 min at the end of the session</span></div></div>
+  </div>
+</div>
+
+<div class="day-card">
+  <div class="day-header co1301">
+    <div class="day-badge">FRI<br><span style="font-size:0.75rem">10/7</span></div>
+    <div class="day-meta"><h3>CO1301 — Car Race: Collision, Finishing Gate &amp; Polish</h3><p>Games Concepts · ~4–5 hours</p></div>
+    <div class="day-tag">🎮 CO1301</div>
+  </div>
+  <div class="tasks">
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Implement collision detection &amp; resolution</strong><span>Car must detect and respond to collisions – required for passing grade</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Implement finishing gate logic (race complete condition)</strong><span>Game ends when player reaches the gate after completing all stages</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Test all Car Race features against the marking scheme</strong><span>Work through each grade level – aim for at least the pass features</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Complete the Assignment 2 coversheet &amp; prepare zip archive</strong><span>Download coversheet from Blackboard link (from Alina's email), include source .cpp only</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>CO1008 revision — Blackboard Weeks 14–17 (vulnerability, forensics, wireless)</strong><span>30–45 min – these topics are likely exam-relevant</span></div></div>
+  </div>
+</div>
+
+<div class="day-card">
+  <div class="day-header co1008">
+    <div class="day-badge">SAT<br><span style="font-size:0.75rem">11/7</span></div>
+    <div class="day-meta"><h3>CO1008 — Full Day Exam Revision</h3><p>Introduction to Networking · ~4–5 hours</p></div>
+    <div class="day-tag">🌐 CO1008</div>
+  </div>
+  <div class="tasks">
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Revise networking fundamentals — OSI model, TCP/IP layers, protocols</strong><span>Make sure you can explain each layer and common protocols (HTTP, FTP, SMTP, DNS etc)</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Revise IP addressing — IPv4, IPv6, subnetting, CIDR notation</strong><span>Practice subnetting calculations – common exam question type</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Revise routing &amp; switching — routers, switches, VLANs, routing protocols</strong><span>Understand how data travels across networks</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Revise network security — firewalls, VPNs, encryption, common attacks</strong><span>Focus on topics covered in CO1508 labs – there may be overlap</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Do a full practice run — attempt past paper or test questions from Blackboard</strong><span>Time yourself – exam is capped at 40% without MCs</span></div></div>
+  </div>
+</div>
+
+<div class="week-header"><h2>Final Push — 12–13 July (DEADLINE)</h2></div>
+
+<div class="day-card">
+  <div class="day-header mixed">
+    <div class="day-badge">SUN<br><span style="font-size:0.75rem">12/7</span></div>
+    <div class="day-meta"><h3>Final Polish + All Submissions Check</h3><p>All modules · ~4–5 hours</p></div>
+    <div class="day-tag">✅ ALL MODULES</div>
+  </div>
+  <div class="tasks">
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Final test of CO1301 Car Race — fix any bugs</strong><span>Play through the full game, check it matches the brief, no crashes</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Submit CO1301 Assignment 1 (Killer Quebes) zip on Blackboard<span class="task-pill green">SUBMIT</span></strong><span>Use the Referral/Deferral Assignment 1 submission link in the Refer/Defer folder</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Prepare and submit CO1301 Assignment 2 (Car Race) zip on Blackboard<span class="task-pill green">SUBMIT</span></strong><span>Use Refer/Defer Assignment 2 – Car Race submission link</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Verify all CO1409 submissions went through correctly on Blackboard</strong><span>Check both Assignment 1 and Assignment 2 are showing as submitted with video files attached</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Verify CO1508 and CO1605 are showing as submitted</strong><span>Confirm in Gradebook that both show a submission receipt</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Final CO1008 revision — go over your weak spots</strong><span>1 hour max – review your summary notes from this week</span></div></div>
+  </div>
+</div>
+
+<div class="day-card">
+  <div class="day-header deadline">
+    <div class="day-badge">MON<br><span style="font-size:0.75rem">13/7</span></div>
+    <div class="day-meta"><h3>🚨 DEADLINE DAY — Submit Everything</h3><p>All modules · Final submissions by 15:00</p></div>
+    <div class="day-tag">⚠️ DEADLINE</div>
+  </div>
+  <div class="tasks">
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>⏰ By 10:00am — Confirm all CO1409 submissions complete<span class="task-pill red">BY 15:00!</span></strong><span>CO1409 deadline is 15:00 – earlier than the others. Double-check both assignments are in.</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>⏰ By 13:00 — Confirm CO1301 Killer Quebes is submitted<span class="task-pill red">BY 23:59</span></strong><span>Submit any final version – don't wait until midnight</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>⏰ By 14:00 — Confirm CO1301 Car Race is submitted<span class="task-pill red">BY 23:59</span></strong><span>Last chance to upload the zip and coversheet</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>⏰ By 15:00 — CO1605 submission confirmed<span class="task-pill orange">BY 16:00</span></strong><span>Deadline is 16:00 today – confirm it's in Blackboard</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>Take a screenshot of all submission confirmations for your records</strong><span>Keep the confirmation receipts – useful if there are any technical disputes</span></div></div>
+    <div class="task"><input type="checkbox"><div class="task-text"><strong>🎉 Done! Email Jonathan Edwards to confirm CO1008 exam date if not yet received</strong><span>jedwards8@lancashire.ac.uk · 01772 893286 – exam is sometime 3–14 July</span></div></div>
+  </div>
+</div>
+
+<div class="footer">
+  <strong>Reassessment Timetable for Ghausmohammad Patel (G21337196)</strong><br>
+  BSc(Hons) Software Engineering · University of Central Lancashire · Academic Year 2025–26<br>
+  Generated 28 June 2026 · 4–5 hours study per day · All deadlines are 13 July 2026 (CO1008 exam TBC)
+</div>
+
+
+</body></html>
